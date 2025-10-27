@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>نتيجة الاختبار</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Vazirmatn:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #2d1a47;
+      color: #f5f5f5;
+      font-family: 'Poppins', 'Vazirmatn', sans-serif;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: #3a205c;
+      border-radius: 28px;
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      border: 1px solid #5d3b8c;
+      text-align: center;
+    }
+    .logo {
+      width: 200px;
+      max-width: 80%;
+      margin: 0 auto 25px;
+      filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.4));
+    }
+    .result-box {
+      background: rgba(0,0,0,0.2);
+      padding: 20px;
+      border-radius: 16px;
+      margin: 20px 0;
+    }
+    .grade {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ffd700;
+      margin: 15px 0;
+    }
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #aaa;
+    }
+    .footer span {
+      color: #ffd700;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="logo.png" alt="شعار الكلية" class="logo">
+    
+    <h2>نتيجة الاختبار</h2>
+    
+    <div class="result-box">
+      <p><strong>الاسم:</strong> <span id="name"></span></p>
+      <p><strong>رقم الجلوس:</strong> <span id="seat"></span></p>
+      <p class="grade">الدرجة: <span id="score">0</span>/10</p>
+      <p>عدد الأخطاء: <span id="mistakes-count">0</span></p>
+    </div>
+
+    <div id="mistakes-detail"></div>
+
+    <p id="status">جاري إرسال النتيجة...</p>
+  </div>
+
+  <div class="footer">
+    تم التصميم بواسطة <span>أسامة المحلاوي</span>
+  </div>
+
+  <script>
+    // ❗❗ غيّر هذه القيم الثلاثة ببياناتك الحقيقية ❗❗
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyYnzmNoTHiO5ijrZwg9GuYDgyFz8xZ3whGXzUoFEa9K6iRf_vl8o5ZN1IQfZ_e9KfK/exec";
+    const WHATSAPP_NUMBER = "+201102424696";
+    const CALLMEBOT_API_KEY = "3694839";
+
+    const correctAnswers = {
+      q1: 'c', q2: 'c', q3: 'a', q4: 'a', q5: 'b',
+      q6: 'a', q7: 'a', q8: 'b', q9: 'b', q10: 'a'
+    };
+
+    const questionTexts = {
+      q1: "عندما يتفاعل الحديد مع الكبريت يسخن لتكوين كبريتيد الحديد، فإن هذا التفاعل يُسمى:",
+      q2: "التغير الكيميائي هو التغير الذي ينتج عنه:",
+      q3: "من أمثلة التفاعلات الطاردة للطاقة:",
+      q4: "في التفاعل الكيميائي، عدد الذرات في المواد المتفاعلة:",
+      q5: "عند تسخين أكسيد النحاس الأسود مع الهيدروجين يتكون النحاس والماء، هذا التفاعل مثال على:",
+      q6: "أي مما يلي يُعد تفاعلًا كيميائيًا؟",
+      q7: "عند تفاعل الهيدروجين مع الأكسجين لتكوين الماء فإن التفاعل يكون:",
+      q8: "من دلائل حدوث تفاعل كيميائي:",
+      q9: "عند تسخين كربونات الكالسيوم تتفكك إلى أكسيد الكالسيوم وثاني أكسيد الكربون، هذا التفاعل:",
+      q10: "يحدث تفاعل الإحلال المزدوج غالبًا بين:"
+    };
+
+    const fullOptions = {
+      q1: { a: "a) تفاعل تحليل", b: "b) تفاعل إحلال", c: "c) تفاعل اتحاد", d: "d) تفاعل أكسدة واختزال" },
+      q2: { a: "a) تغير في الحالة الفيزيائية فقط", b: "b) تغير في الشكل فقط", c: "c) مواد جديدة تختلف في خواصها", d: "d) تغير في درجة الحرارة فقط" },
+      q3: { a: "a) احتراق الخشب", b: "b) تحليل الماء بالكهرباء", c: "c) تسخين كربونات الكالسيوم", d: "d) تفكك ثاني أكسيد النيتروجين" },
+      q4: { a: "a) يساوي عدد الذرات في المواد الناتجة", b: "b) أقل من عدد الذرات في الناتج", c: "c) أكبر من عدد الذرات في الناتج", d: "d) يختلف باختلاف نوع التفاعل" },
+      q5: { a: "a) اتحاد", b: "b) إحلال", c: "c) تحليل", d: "d) أكسدة" },
+      q6: { a: "a) صدأ الحديد", b: "b) ذوبان الملح في الماء", c: "c) كسر الزجاج", d: "d) تبخر الماء" },
+      q7: { a: "a) اتحاد", b: "b) تحليل", c: "c) إحلال مزدوج", d: "d) تفكك" },
+      q8: { a: "a) تغير الحالة الفيزيائية فقط", b: "b) انبعاث غاز أو حرارة", c: "c) تغير مكان المادة", d: "d) تكوين محلول" },
+      q9: { a: "a) اتحاد", b: "b) تحليل", c: "c) إحلال", d: "d) أكسدة" },
+      q10: { a: "a) محلولين يحتويان على أيونات", b: "b) عنصر وغاز", c: "c) عنصر وصلب", d: "d) غاز وسائل" }
+    };
+
+    function calculateScoreAndMistakes(answers) {
+      let score = 0;
+      const mistakes = [];
+      for (let q in correctAnswers) {
+        if (answers[q] === correctAnswers[q]) {
+          score++;
+        } else {
+          mistakes.push(q);
+        }
+      }
+      return { score, mistakes };
+    }
+
+    function displayMistakes(mistakes, answers) {
+      if (mistakes.length === 0) {
+        document.getElementById('mistakes-detail').innerHTML = "<p style='color:#4CAF50;'>🎉 ممتاز! لم تُخطئ في أي سؤال.</p>";
+        return "";
+      }
+
+      let html = `<h3 style="color:#ffd700; margin-top:20px;">الأسئلة التي أجبت عنها خطأ:</h3>`;
+      let nums = [];
+
+      mistakes.forEach(q => {
+        const num = q.replace('q', '');
+        nums.push(num);
+        html += `
+          <div style="background:rgba(198,40,40,0.1); padding:12px; border-radius:10px; margin:10px 0; text-align:right; direction:rtl;">
+            <strong>السؤال ${num}:</strong> ${questionTexts[q]}<br>
+            <span style="color:#ff9800;">إجابتك:</span> ${fullOptions[q][answers[q]] || answers[q]}<br>
+            <span style="color:#4CAF50;">الإجابة الصحيحة:</span> ${fullOptions[q][correctAnswers[q]]}
+          </div>
+        `;
+      });
+
+      document.getElementById('mistakes-detail').innerHTML = html;
+      return nums.join(", ");
+    }
+
+    async function sendToServer(name, seat, answers, score, mistakeList) {
+      const formData = new FormData();
+      formData.append('name', name);
+      formData.append('seat', seat);
+      formData.append('answers', JSON.stringify(answers));
+      formData.append('score', score);
+      formData.append('mistakes_count', 10 - score);
+      formData.append('mistake_question_numbers', mistakeList);
+      formData.append('timestamp', new Date().toLocaleString());
+
+      try {
+        const res = await fetch(WEB_APP_URL, { method: 'POST', body: formData });
+        const txt = await res.text();
+        if (txt.includes("SUCCESS")) {
+          const msg = `✅ نتيجة اختبار كيمياء\nالاسم: ${name}\nالجلوس: ${seat}\nالدرجة: ${score}/10\nالأخطاء: ${10 - score}\nالأسئلة الخاطئة: ${mistakeList || 'لا شيء'}`;
+          fetch(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(WHATSAPP_NUMBER)}&text=${encodeURIComponent(msg)}&apikey=${CALLMEBOT_API_KEY}`);
+          document.getElementById('status').textContent = "✅ تم إرسال نتيجتك بنجاح!";
+        } else {
+          document.getElementById('status').textContent = "⚠️ تم الحفظ (فشل الإرسال)";
+        }
+      } catch (e) {
+        document.getElementById('status').textContent = "⚠️ تم الحفظ محليًا";
+      }
+
+      localStorage.setItem(`quiz_submitted_${seat}`, 'true');
+    }
+
+    window.onload = function() {
+      const name = sessionStorage.getItem('studentName');
+      const seat = sessionStorage.getItem('seatNumber');
+      const answers = JSON.parse(sessionStorage.getItem('quizAnswers'));
+
+      if (!name || !seat || !answers) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const { score, mistakes } = calculateScoreAndMistakes(answers);
+      const mistakeList = displayMistakes(mistakes, answers);
+
+      document.getElementById('name').textContent = name;
+      document.getElementById('seat').textContent = seat;
+      document.getElementById('score').textContent = score;
+      document.getElementById('mistakes-count').textContent = 10 - score;
+
+      sendToServer(name, seat, answers, score, mistakeList);
+    };
+  </script>
+</body>
+</html>

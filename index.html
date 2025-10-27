@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>اختبار كيمياء - الفرقة الثالثة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Vazirmatn:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #2d1a47;
+      color: #f5f5f5;
+      font-family: 'Poppins', 'Vazirmatn', sans-serif;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: #3a205c;
+      border-radius: 28px;
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      border: 1px solid #5d3b8c;
+      text-align: center;
+    }
+    .logo {
+      width: 220px;
+      max-width: 80%;
+      margin: 0 auto 25px;
+      filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.4));
+    }
+    input {
+      width: 100%;
+      padding: 16px;
+      margin: 14px 0;
+      border-radius: 16px;
+      border: 1px solid #5d3b8c;
+      background: #2d1a47;
+      color: #fff;
+      font-size: 1.15rem;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus {
+      border-color: #ffd700;
+      box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.3);
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(45deg, #ffd700, #e6b800);
+      color: #2d1a47;
+      border: none;
+      border-radius: 20px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    }
+    button:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+    }
+    #message {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 16px;
+      font-weight: 600;
+      display: none;
+      text-align: center;
+    }
+    .error { 
+      background: rgba(198, 40, 40, 0.15);
+      color: #ffcdd2;
+      border: 1px solid #c62828;
+    }
+    .success { 
+      background: rgba(46, 125, 50, 0.15);
+      color: #c8e6c9;
+      border: 1px solid #2e7d32;
+    }
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #aaa;
+    }
+    .footer span {
+      color: #ffd700;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="logo.png" alt="شعار الكلية" class="logo">
+    
+    <input type="text" id="name" placeholder="اسمك الكامل" autocomplete="name" />
+    <input type="text" id="seatNumber" placeholder="رقم الجلوس (أرقام فقط)" inputmode="numeric" />
+    
+    <button onclick="startQuiz()">ابدأ الاختبار</button>
+    
+    <div id="message"></div>
+  </div>
+
+  <div class="footer">
+    تم التصميم بواسطة <span>أسامة المحلاوي</span>
+  </div>
+
+  <script>
+    function showMessage(text, isSuccess = false) {
+      const el = document.getElementById('message');
+      el.textContent = text;
+      el.className = isSuccess ? 'success' : 'error';
+      el.style.display = 'block';
+      if (!isSuccess) {
+        setTimeout(() => el.style.display = 'none', 5000);
+      }
+    }
+
+    function startQuiz() {
+      const name = document.getElementById('name').value.trim();
+      const seat = document.getElementById('seatNumber').value.trim();
+
+      if (!name || !seat) {
+        showMessage("يرجى إدخال الاسم ورقم الجلوس", false);
+        return;
+      }
+
+      if (!/^\d+$/.test(seat)) {
+        showMessage("رقم الجلوس يجب أن يكون أرقامًا فقط", false);
+        return;
+      }
+
+      const key = `quiz_submitted_${seat}`;
+      if (localStorage.getItem(key)) {
+        showMessage("✅ لقد أكملت الاختبار مسبقًا! لا يمكن التسجيل أكثر من مرة.", false);
+        return;
+      }
+
+      sessionStorage.setItem('studentName', name);
+      sessionStorage.setItem('seatNumber', seat);
+      window.location.href = 'quiz.html';
+    }
+  </script>
+</body>
+</html>

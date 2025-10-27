@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>اختبار كيمياء</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Vazirmatn:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #2d1a47;
+      color: #f5f5f5;
+      font-family: 'Poppins', 'Vazirmatn', sans-serif;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      background: #3a205c;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      border: 1px solid #5d3b8c;
+    }
+    .question {
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #5d3b8c;
+    }
+    .question h3 {
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+      color: #ffd700;
+    }
+    .option {
+      display: block;
+      margin: 8px 0;
+      padding: 12px;
+      background: #2d1a47;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option:hover {
+      background: #3a205c;
+    }
+    .option input {
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(45deg, #ffd700, #e6b800);
+      color: #2d1a47;
+      border: none;
+      border-radius: 20px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #ffd700;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="back" onclick="window.history.back()">← العودة</div>
+    <h2 style="text-align:center; margin-bottom:25px; color:#ffd700;">اختبار كيمياء - 10 أسئلة</h2>
+
+    <form id="quizForm">
+      <!-- السؤال 1 -->
+      <div class="question">
+        <h3>1. عندما يتفاعل الحديد مع الكبريت يسخن لتكوين كبريتيد الحديد، فإن هذا التفاعل يُسمى:</h3>
+        <label class="option"><input type="radio" name="q1" value="a"> a) تفاعل تحليل</label>
+        <label class="option"><input type="radio" name="q1" value="b"> b) تفاعل إحلال</label>
+        <label class="option"><input type="radio" name="q1" value="c"> c) تفاعل اتحاد</label>
+        <label class="option"><input type="radio" name="q1" value="d"> d) تفاعل أكسدة واختزال</label>
+      </div>
+
+      <!-- السؤال 2 -->
+      <div class="question">
+        <h3>2. التغير الكيميائي هو التغير الذي ينتج عنه:</h3>
+        <label class="option"><input type="radio" name="q2" value="a"> a) تغير في الحالة الفيزيائية فقط</label>
+        <label class="option"><input type="radio" name="q2" value="b"> b) تغير في الشكل فقط</label>
+        <label class="option"><input type="radio" name="q2" value="c"> c) مواد جديدة تختلف في خواصها</label>
+        <label class="option"><input type="radio" name="q2" value="d"> d) تغير في درجة الحرارة فقط</label>
+      </div>
+
+      <!-- السؤال 3 -->
+      <div class="question">
+        <h3>3. من أمثلة التفاعلات الطاردة للطاقة:</h3>
+        <label class="option"><input type="radio" name="q3" value="a"> a) احتراق الخشب</label>
+        <label class="option"><input type="radio" name="q3" value="b"> b) تحليل الماء بالكهرباء</label>
+        <label class="option"><input type="radio" name="q3" value="c"> c) تسخين كربونات الكالسيوم</label>
+        <label class="option"><input type="radio" name="q3" value="d"> d) تفكك ثاني أكسيد النيتروجين</label>
+      </div>
+
+      <!-- السؤال 4 -->
+      <div class="question">
+        <h3>4. في التفاعل الكيميائي، عدد الذرات في المواد المتفاعلة:</h3>
+        <label class="option"><input type="radio" name="q4" value="a"> a) يساوي عدد الذرات في المواد الناتجة</label>
+        <label class="option"><input type="radio" name="q4" value="b"> b) أقل من عدد الذرات في الناتج</label>
+        <label class="option"><input type="radio" name="q4" value="c"> c) أكبر من عدد الذرات في الناتج</label>
+        <label class="option"><input type="radio" name="q4" value="d"> d) يختلف باختلاف نوع التفاعل</label>
+      </div>
+
+      <!-- السؤال 5 -->
+      <div class="question">
+        <h3>5. عند تسخين أكسيد النحاس الأسود مع الهيدروجين يتكون النحاس والماء، هذا التفاعل مثال على:</h3>
+        <label class="option"><input type="radio" name="q5" value="a"> a) اتحاد</label>
+        <label class="option"><input type="radio" name="q5" value="b"> b) إحلال</label>
+        <label class="option"><input type="radio" name="q5" value="c"> c) تحليل</label>
+        <label class="option"><input type="radio" name="q5" value="d"> d) أكسدة</label>
+      </div>
+
+      <!-- السؤال 6 -->
+      <div class="question">
+        <h3>6. أي مما يلي يُعد تفاعلًا كيميائيًا؟</h3>
+        <label class="option"><input type="radio" name="q6" value="a"> a) صدأ الحديد</label>
+        <label class="option"><input type="radio" name="q6" value="b"> b) ذوبان الملح في الماء</label>
+        <label class="option"><input type="radio" name="q6" value="c"> c) كسر الزجاج</label>
+        <label class="option"><input type="radio" name="q6" value="d"> d) تبخر الماء</label>
+      </div>
+
+      <!-- السؤال 7 -->
+      <div class="question">
+        <h3>7. عند تفاعل الهيدروجين مع الأكسجين لتكوين الماء فإن التفاعل يكون:</h3>
+        <label class="option"><input type="radio" name="q7" value="a"> a) اتحاد</label>
+        <label class="option"><input type="radio" name="q7" value="b"> b) تحليل</label>
+        <label class="option"><input type="radio" name="q7" value="c"> c) إحلال مزدوج</label>
+        <label class="option"><input type="radio" name="q7" value="d"> d) تفكك</label>
+      </div>
+
+      <!-- السؤال 8 -->
+      <div class="question">
+        <h3>8. من دلائل حدوث تفاعل كيميائي:</h3>
+        <label class="option"><input type="radio" name="q8" value="a"> a) تغير الحالة الفيزيائية فقط</label>
+        <label class="option"><input type="radio" name="q8" value="b"> b) انبعاث غاز أو حرارة</label>
+        <label class="option"><input type="radio" name="q8" value="c"> c) تغير مكان المادة</label>
+        <label class="option"><input type="radio" name="q8" value="d"> d) تكوين محلول</label>
+      </div>
+
+      <!-- السؤال 9 -->
+      <div class="question">
+        <h3>9. عند تسخين كربونات الكالسيوم تتفكك إلى أكسيد الكالسيوم وثاني أكسيد الكربون، هذا التفاعل:</h3>
+        <label class="option"><input type="radio" name="q9" value="a"> a) اتحاد</label>
+        <label class="option"><input type="radio" name="q9" value="b"> b) تحليل</label>
+        <label class="option"><input type="radio" name="q9" value="c"> c) إحلال</label>
+        <label class="option"><input type="radio" name="q9" value="d"> d) أكسدة</label>
+      </div>
+
+      <!-- السؤال 10 -->
+      <div class="question">
+        <h3>10. يحدث تفاعل الإحلال المزدوج غالبًا بين:</h3>
+        <label class="option"><input type="radio" name="q10" value="a"> a) محلولين يحتويان على أيونات</label>
+        <label class="option"><input type="radio" name="q10" value="b"> b) عنصر وغاز</label>
+        <label class="option"><input type="radio" name="q10" value="c"> c) عنصر وصلب</label>
+        <label class="option"><input type="radio" name="q10" value="d"> d) غاز وسائل</label>
+      </div>
+
+      <button type="button" onclick="submitQuiz()">إرسال الإجابات</button>
+    </form>
+  </div>
+
+  <script>
+    function submitQuiz() {
+      const form = document.getElementById('quizForm');
+      const answers = {};
+      let allAnswered = true;
+
+      for (let i = 1; i <= 10; i++) {
+        const selected = form.querySelector(`input[name="q${i}"]:checked`);
+        if (!selected) {
+          allAnswered = false;
+          break;
+        }
+        answers[`q${i}`] = selected.value;
+      }
+
+      if (!allAnswered) {
+        alert("يرجى الإجابة على جميع الأسئلة");
+        return;
+      }
+
+      sessionStorage.setItem('quizAnswers', JSON.stringify(answers));
+      window.location.href = 'result.html';
+    }
+  </script>
+</body>
+</html>
